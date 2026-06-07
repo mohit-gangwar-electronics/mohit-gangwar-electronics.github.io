@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohit Gangwar | Electronics & AI Engineer Portfolio</title>
+    <style>
+    
+        /* Modern Premium Palette & Engineering Theme Variables */
+        :root {
+            --bg-main: #0b0f19;
+            --bg-card: #131c2e;
+            --bg-card-hover: #1a263e;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --accent-cyan: #06b6d4;
+            --accent-blue: #3b82f6;
+            --accent-gradient: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+            --border-glow: rgba(6, 182, 212, 0.15);
+            --border-flat: #1e293b;
+            --font-stack: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        /* Smooth Scrolling and Custom Scrollbar */
+        html {
+            scroll-behavior: smooth;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-main);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-cyan);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-stack);
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.7;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 60px 24px;
+        }
+
+        /* Hero Header Section with Glassmorphism & Cyber Glow */
+        .hero-section {
+            position: relative;
+            text-align: center;
+            padding: 80px 30px;
+            background: radial-gradient(circle at 50% 0%, rgba(6, 182, 212, 0.12) 0%, rgba(19, 28, 46, 0.4) 100%);
+            border-radius: 24px;
+            border: 1px solid var(--border-glow);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            margin-bottom: 50px;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--accent-gradient);
+        }
+
+        .profile-avatar {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background-image: url('mg.jpg'); 
+            background-size: cover;
+            background-position: center;
+            margin: 0 auto 25px auto;
+            border: 4px solid var(--bg-card);
+            box-shadow: 0 0 25px rgba(6, 182, 212, 0.4);
+            transition: transform 0.4s ease;
+        }
+
+        .hero-section:hover .profile-avatar {
+            transform: scale(1.05) rotate(5deg);
+        }
+
+        .hero-name {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 12px;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-title {
+            font-size: 1.3rem;
+            color: var(--accent-cyan);
+            font-weight: 600;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .hero-bio {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 750px;
+            margin: 0 auto 30px auto;
+        }
+
+        /* Interactive Action Buttons */
+        .cta-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--accent-gradient);
+            color: #ffffff;
+            box-shadow: 0 4px 20px rgba(6, 182, 212, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(6, 182, 212, 0.5);
+        }
+
+
+        .btn-secondary {
+            background: rgba(30, 41, 59, 0.5);
+            color: var(--text-primary);
+            border: 1px solid var(--border-flat);
+            backdrop-filter: blur(4px);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            background: rgba(30, 41, 59, 0.8);
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+            box-shadow: 0 4px 15px rgba(6, 182, 212, 0.15);
+        }
+
+        /* Institutional University Link Styling */
+        .university-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--accent-cyan);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            margin-top: -5px;
+            margin-bottom: 20px;
+            transition: all 0.2s ease;
+            opacity: 0.9;
+        }
+
+        .university-link:hover {
+            opacity: 1;
+            color: var(--text-primary);
+            text-decoration: underline;
+            transform: translateY(-1px);
+        }
+
+        .university-link .icon {
+            margin-right: 6px;
+            font-size: 1rem;
+        }
+        
+
+
+        /* Grid Layouts for Sections */
+        .section-header {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin: 50px 0 25px 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            letter-spacing: -0.5px;
+        }
+
+        .section-header::after {
+            content: '';
+            flex-grow: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--border-flat) 0%, transparent 100%);
+        }
+
+        .grid-two-col {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 25px;
+        }
+
+        /* Micro-Interaction Cards */
+        .interactive-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-flat);
+            border-radius: 16px;
+            padding: 30px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .interactive-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(6, 182, 212, 0.4);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        .card-icon {
+            color: var(--accent-cyan);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .card-text {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+
+        /* Advanced Dynamic Skill Cloud */
+        .skill-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-badge {
+            background: #1e293b;
+            color: var(--text-primary);
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .skill-badge:hover {
+            background: rgba(6, 182, 212, 0.1);
+            color: var(--accent-cyan);
+            border-color: rgba(6, 182, 212, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* High-Tech Architecture Timeline */
+        .timeline-wrapper {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline-wrapper::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--accent-cyan) 0%, var(--border-flat) 100%);
+        }
+
+        .timeline-block {
+            position: relative;
+            margin-bottom: 35px;
+        }
+
+        .timeline-block::before {
+            content: '';
+            position: absolute;
+            left: -35px;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--bg-main);
+            border: 3px solid var(--accent-cyan);
+            box-shadow: 0 0 10px var(--accent-cyan);
+        }
+
+        .meta-org {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .meta-sub {
+            font-size: 0.95rem;
+            color: var(--accent-cyan);
+            font-weight: 500;
+        }
+
+        .meta-date {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+
+        /* Structured Certification Lists */
+        .cert-list {
+            list-style: none;
+        }
+
+        .cert-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 18px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border-flat);
+        }
+
+        .cert-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .cert-dot {
+            margin-top: 8px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent-cyan);
+            box-shadow: 0 0 8px var(--accent-cyan);
+            flex-shrink: 0;
+        }
+
+        /* Footer Customization */
+        footer {
+            text-align: center;
+            margin-top: 80px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-flat);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 768px) {
+            .grid-two-col {
+                grid-template-columns: 1fr;
+            }
+            .hero-name {
+                font-size: 2.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- Hero Section -->
+        <header class="hero-section">
+            <div class="profile-avatar"></div>
+            <h1 class="hero-name">Mohit Gangwar</h1>
+            <p class="hero-title">Electronics & Communication Engineering student at mjpru bareilly</p>
+            <p class="hero-bio">
+                 I am currently appearing  a Bachelor's degree in Electronics and Communication Engineering at Mahatma Jyotiba Phule Rohilkhand University, with a strong focus on VLSI design, Design verification | Digital validation. I am actively seeking full-time opportunities, in the areas of design verification, RTL design, and pre-silicon validation.
+            </p>
+
+            <a href="https://www.mjpru.ac.in/" target="_blank" class="university-link">
+                <span class="icon">🏫</span> Mahatma Jyotiba Phule Rohilkhand University (MJPRU), Bareilly
+            </a>
+
+            <div class="cta-container">
+                <!-- LinkedIn Button -->
+                <a href="https://www.linkedin.com/in/mohit-gangwar-8a1144372" target="_blank" class="btn btn-primary">
+                    <span style="margin-right: 8px;">🔗</span> LinkedIn Profile
+                </a>
+                
+                <!-- GitHub Button -->
+                <a href="https://github.com/mohit-gangwar-ece" target="_blank" class="btn btn-secondary">
+                    <span style="margin-right: 8px;">💻</span> GitHub Portfolio
+                </a>
+                
+                <!-- Contact Button -->
+                <a href="mailto:gangwarmohit696@gmail.com" class="btn btn-secondary">
+                    <span style="margin-right: 8px;">📧</span> Contact Me
+                </a>
+            </div>
+        </header>
+
+        <!-- Executive Brief Section -->
+        <section>
+            <h2 class="section-header">About & Executive Summary</h2>
+            <div class="interactive-card">
+                <p class="card-text" style="font-size: 1.1rem; margin-bottom: 15px;">
+                    I am an agile engineering student driven by engineering excellence and structural hardware-software optimization. I focus on developing modular computing projects that incorporate microcontrollers.
+                </p>
+                <p class="card-text" style="font-size: 1.1rem; margin-bottom: 0;">
+                    Currently looking to collaborate on complex IoT infrastructures, production-ready Agentic AI systems, or high-performance hardware troubleshooting and development assignments.
+                </p>
+            </div>
+        </section>
+
+        <!-- Technical Capabilities Block -->
+        <section>
+            <h2 class="section-header">Technical Capabilities & Core Stack</h2>
+            <div class="interactive-card">
+                <div class="skill-cloud">
+                    <span class="skill-badge">Electronics & Communication Engineering (ECE)</span>
+                    <span class="skill-badge">Robotics & Autonomous Automation</span>
+                    <span class="skill-badge">Embedded Systems & Firmware</span>
+                    <span class="skill-badge">C++ (Object-Oriented Programming & Data Structures)</span>
+                    <span class="skill-badge">Python (Engineering & Core Applications)</span>
+                    <span class="skill-badge">Generative AI, LLMs & LLMOps</span>
+                    <span class="skill-badge">Agentic AI & Multi-Agent Systems (LangGraph)</span>
+                    <span class="skill-badge">Cloud Computing & Storage (Google Cloud)</span>
+                    <span class="skill-badge">Hardware Troubleshooting & Circuit Testing</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Engineering Initiatives & Projects -->
+        <section>
+            <h2 class="section-header">Featured Engineering Projects</h2>
+            <div class="grid-two-col">
+                
+                <div class="interactive-card">
+                    <div class="card-icon">⚡</div>
+                    <h3 class="card-title">Smart Warehouse Automated Guided Vehicle (AGV)</h3>
+                    <p class="card-text">
+                        Designed and deployed an integrated automated guidance vehicle layout engineered for smart industrial warehouse facilities. Built to autonomously track localized maps, navigate operational pathways, and handle physical logistics dynamically.
+                    </p>
+                </div>
+
+                <div class="interactive-card">
+                    <div class="card-icon">🛠️</div>
+                    <h3 class="card-title">Load-Sensor Based Safety Alert System</h3>
+                    <p class="card-text">
+                        Developed a critical responsive hardware architecture combining high-precision strain-gauge load cells with an integrated GSM communication interface module. System performs instant real-time stress testing analytics and broadcasts automated telemetry alerts during critical threshold overloads.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Structured Timeline Grid for Experience & Academic Layout -->
+        <section>
+            <h2 class="section-header">Academic Track</h2>
+            <div class="interactive-card">
+                <div class="timeline-wrapper">
+                    
+                    <div class="timeline-block">
+                        <div class="meta-org">Bachelor of Technology (B.Tech) — Electronics & Communication Engineering</div>
+                        <div class="meta-sub">Mahatma Jyotiba Phule Rohilkhand University (MJPRU), Bareilly</div>
+                        <div class="meta-date">2025 — Present</div>
+                        <p class="card-text" style="margin-bottom: 0;">
+                            Core coursework and research labs focusing on physical circuits, network analysis, structural firmware optimization, microprocessors, and algorithmic logic formulation.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Credentials Grid -->
+        <section>
+            <h2 class="section-header">Certifications & Strategic Engagements</h2>
+            <div class="interactive-card">
+                <ul class="cert-list">
+                    <li class="cert-item">
+                        <div class="cert-dot"></div>
+                        <div>
+                            <strong style="color: var(--text-primary);">Python Foundational Training Program Validation</strong>
+                            <p class="card-text" style="margin-top: 4px; font-size: 0.95rem;">Validated profound competency in architectural system structure building, programmatic workflows, and core object logic management.</p>
+                        </div>
+                    </li>
+                    <li class="cert-item">
+                        <div class="cert-dot"></div>
+                        <div>
+                            <strong style="color: var(--text-primary);">Google Cloud Architecture Lab Badges</strong>
+                            <p class="card-text" style="margin-top: 4px; font-size: 0.95rem;">Completed deep-dive practical infrastructure labs focusing on distributed cloud environments, computing clusters, and storage bucket configuration management.</p>
+                        </div>
+                    </li>
+                    <li class="cert-item">
+                        <div class="cert-dot"></div>
+                        <div>
+                            <strong style="color: var(--text-primary);">AURA Digital & Tech Fest Organizing Framework</strong>
+                            <p class="card-text" style="margin-top: 4px; font-size: 0.95rem;">Contributed to systemic coordination, digital design setups, and tech workflows during the premier technical-cultural festival at MJPRU university campus.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Footer Customization -->
+        <footer>
+            <p>&copy; 2026 Mohit Gangwar</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
